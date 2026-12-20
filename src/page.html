@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'"
+    />
+    <title>店铺算盘 · v__VERSION__</title>
+    <style>
+      /*CSS*/
+    </style>
+  </head>
+  <body>
+    <header id="ds-header">
+      <div class="wrap nav">
+        <div class="brand"><span class="mark" data-icon="stack-2"></span>店铺算盘</div>
+        <nav id="ds-nav" aria-label="业务功能"></nav>
+        <div class="navright ds-top">
+          <button id="ds-store" class="plain" aria-label="切换店铺"><i data-icon="building-store"></i><span id="ds-current">我的店铺</span>⌄</button>
+          <button id="ds-backup" class="plain"><i data-icon="device-floppy"></i>备份恢复</button>
+        </div>
+      </div>
+    </header>
+    <div id="ds-warning" role="alert" hidden></div>
+    <main id="ds-single" class="wrap">
+      <div class="pageTitle">
+        <h1>利润试算</h1>
+        <span id="example">示例数据</span>
+        <div class="tools">
+          <button id="guide" class="plain"><i data-icon="help"></i>使用说明</button>
+          <button id="saved" class="plain"><i data-icon="bookmark"></i>我的方案<span id="savedN"></span></button>
+          <button id="demo" class="plain">载入示例</button
+          ><button id="empty"><i data-icon="plus"></i>新建试算</button
+          ><button class="primary" id="save"><i data-icon="device-floppy"></i>保存方案</button>
+        </div>
+      </div>
+      <div class="layout">
+        <form id="form" autocomplete="off" novalidate>
+          <section>
+            <div class="row">
+              <h2><i data-icon="tags"></i>售价与数量</h2>
+              <div class="seg" id="modes">
+                <button type="button" data-price="regular">日常价</button
+                ><button type="button" data-price="promo">活动价</button>
+              </div>
+            </div>
+            <div class="grid three">
+              <label
+                ><span id="priceLabel">活动价 / 件</span
+                ><span class="field"
+                  ><b>¥</b><input id="price" inputmode="decimal" placeholder="填写售价" /></span
+              ></label>
+              <label
+                >每笔件数<span class="field"><input id="qty" inputmode="numeric" /><b>件</b></span></label
+              >
+              <label
+                >订单笔数<span class="field"><input id="orders" inputmode="numeric" /><b>笔</b></span></label
+              >
+            </div>
+            <div class="grid two">
+              <label
+                >商家优惠 / 笔<span class="field"
+                  ><b>¥</b><input id="coupon" inputmode="decimal" required aria-describedby="couponHelp" placeholder="无优惠填 0" /></span
+              ></label>
+              <label
+                >商品或规格名称<span class="field"
+                  ><input id="sku" maxlength="42" placeholder="可选，如 8 mm 膨胀螺丝" /></span
+              ></label>
+            </div>
+            <p id="couponHelp" class="note">只填还需承担的优惠金额，已扣过的券请填 0。</p>
+          </section>
+          <section>
+            <div class="row">
+              <h2><i data-icon="truck-delivery"></i>进货与发货</h2>
+              <button id="regionBtn" class="link" type="button"><i data-icon="map-pin"></i>地区运费表</button>
+            </div>
+            <div class="grid two">
+              <label
+                >到仓进价 / 件<span class="field"
+                  ><b>¥</b><input id="cost" inputmode="decimal" placeholder="含套餐、赠品" /></span
+              ></label>
+              <label>收件地区<select id="zone"></select></label>
+            </div>
+            <div class="grid two" id="shipFields">
+              <label
+                ><span id="shipLabel">快递费 / 笔</span
+                ><span class="field"
+                  ><b>¥</b><input id="shipping" inputmode="decimal" placeholder="整包运费" /></span></label
+              ><label id="packLabel"
+                >包装费 / 笔<span class="field"
+                  ><b>¥</b><input id="packing" inputmode="decimal" placeholder="整包包装费" /></span
+              ></label>
+              <label id="weightLabel" hidden
+                >整包计费重量<span class="field"
+                  ><input id="weight" inputmode="decimal" placeholder="含包装" /><b>kg</b></span
+                ></label
+              >
+            </div>
+            <div class="checkline">
+              <label class="check"><input id="combined" type="checkbox" />运费已含包装费</label
+              ><span class="note" id="shipHint"></span>
+            </div>
+            <div class="alert" id="recheck" hidden>
+              <span id="recheckText"></span><button type="button" id="confirmCheck">已核对</button>
+            </div>
+          </section>
+          <section>
+            <div class="row">
+              <h2><i data-icon="adjustments-horizontal"></i>平台、推广与售后</h2>
+              <button type="button" class="link" id="formula">计算口径<i data-icon="info-circle"></i></button>
+            </div>
+            <div class="grid two">
+              <label
+                >平台手续费<select id="feeMode">
+                  <option value="per">另扣，按每笔取分</option>
+                  <option value="total">另扣，整批取分</option>
+                  <option value="included">所填金额已扣费</option>
+                  <option value="unknown">不确定是否已扣</option>
+                </select></label
+              ><label id="feeLabel"
+                >平台费率<span class="field"><input id="feeRate" inputmode="decimal" /><b>%</b></span></label
+              >
+            </div>
+            <div id="feeNotice" class="note"></div>
+            <div class="grid two">
+              <label
+                >推广费<select id="adMode">
+                  <option value="unknown">暂未估算</option>
+                  <option value="roi">按投产比反推</option>
+                  <option value="fixed">按每笔金额</option>
+                  <option value="none">确认无推广费</option>
+                </select></label
+              >
+              <label
+                >售后损耗<select id="afterMode">
+                  <option value="unknown">暂未估算</option>
+                  <option value="rate">按退货率预留</option>
+                  <option value="fixed">按每笔金额</option>
+                  <option value="none">确认无售后损耗</option>
+                </select></label
+              >
+              <div id="adFields">
+                <label id="roiLabel"
+                  >预计投产比<span class="field"
+                    ><input id="roi" inputmode="decimal" placeholder="如 5" /><b>倍</b></span
+                  ></label
+                >
+                <label id="adLabel"
+                  >推广费 / 笔<span class="field"><b>¥</b><input id="ad" inputmode="decimal" /></span
+                ></label>
+              </div>
+              <div id="afterFields">
+                <label id="afterLabel"
+                  >损耗 / 笔<span class="field"><b>¥</b><input id="after" inputmode="decimal" /></span
+                ></label>
+                <label id="returnLabel"
+                  >退货率<span class="field"
+                    ><input id="returnRate" inputmode="decimal" /><b>%</b></span
+                  ></label
+                >
+                <label id="lossLabel"
+                  >每次退货的额外净损失<span class="field"
+                    ><b>¥</b><input id="loss" inputmode="decimal" placeholder="不含已扣费用" /></span
+                ></label>
+              </div>
+            </div>
+            <p class="note" id="afterNote" hidden>
+              只填相对原订单多损失的钱，含冲回的收入，减去回收货值及补偿。已扣的运费不要再计一次。
+            </p>
+          </section>
+          <div class="mobileTools">
+            <button id="jump" type="button" class="primary">查看试算结果</button
+            ><button id="jumpDetail" type="button">收支明细</button>
+          </div>
+        </form>
+        <aside>
+          <div class="summary" id="summary" tabindex="-1" aria-live="polite" aria-atomic="true"></div>
+          <div class="details" id="details" tabindex="-1"></div>
+        </aside>
+      </div>
+    </main>
+    <div class="ds-page" id="ds-ledger" hidden></div>
+    <div class="ds-page" id="ds-catalog" hidden></div>
+    <div class="ds-page" id="ds-batch" hidden></div>
+    <footer id="ds-footer">店铺算盘 v__VERSION__ · 本机离线 · 数据仅存在当前浏览器，重要记录请定期备份。</footer>
+    <dialog id="ds-dialog" class="ds-dialog" aria-labelledby="ds-dialog-title"></dialog>
+    <dialog id="ds-confirm" class="ds-dialog" aria-labelledby="ds-confirm-title"></dialog>
+    <div id="ds-message" role="status" hidden></div>
+    <dialog id="modal" aria-labelledby="modalTitle">
+      <div class="modalTitle">
+        <h2 id="modalTitle"></h2>
+        <button id="close" class="plain iconOnly" aria-label="关闭"><i data-icon="x"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script>
+      /*ICONS*/
+    </script>
+    <script>
+      /*ENGINE*/
+    </script>
+    <script>
+      /*APP*/
+    </script>
+    <script>/*FILES*/</script>
+    <script>/*WORKSPACE*/</script>
+    <!--MODULES-->
+    <script>DS.start()</script>
+  </body>
+</html>

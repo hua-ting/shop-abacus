@@ -1,0 +1,54 @@
+#ds-ledger .lg-period, #ds-ledger .lg-row, #ds-ledger .lg-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#ds-ledger .lg-period { margin-bottom: 16px; }
+#ds-ledger .lg-period label { display: flex; gap: 7px; align-items: center; }
+#ds-ledger .lg-period input {
+  width: auto;
+  height: 38px;
+  padding: 0 10px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+}
+#ds-ledger .lg-export, #ds-ledger .lg-count { margin-left: auto; }
+#ds-ledger .lg-row { justify-content: space-between; margin-bottom: 12px; }
+#ds-ledger .lg-strip { border-bottom: 1px solid var(--border); margin-bottom: 14px; gap: 0 14px; }
+#ds-ledger .lg-strip button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 0 6px 9px;
+  color: var(--muted);
+  background: transparent;
+}
+#ds-ledger .lg-strip [aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+#ds-ledger .ds-tools .ds-input { width: min(100%,220px); margin: 0; }
+#ds-ledger .ds-tools select.ds-input { width: auto; max-width: 100%; }
+#ds-ledger .ds-tools { gap: 9px; flex-wrap: wrap; }
+#ds-ledger .lg-rows { margin-top: 12px; }
+#ds-ledger .lg-rows td { white-space: nowrap; }
+#ds-ledger .lg-rows button.link { padding: 2px 5px; font-size: 14px; }
+#ds-ledger .lg-empty { padding: 38px 10px; color: var(--muted); text-align: center; background: #f7f9fc; }
+#ds-ledger .lg-pages { justify-content: flex-end; margin-top: 12px; }
+#ds-ledger .lg-note, #ds-ledger details { font-size: 14px; color: var(--muted); line-height: 1.7; }
+#ds-ledger .lg-note { margin: 12px 0; }
+#ds-ledger .ds-form .lg-note { margin: 0; }
+#ds-ledger summary { color: var(--accent); cursor: pointer; }
+#ds-ledger .lg-preview, #ds-ledger .lg-error, #ds-ledger .lg-end { margin-top: 15px; overflow-wrap: anywhere; }
+#ds-ledger .lg-error:empty { display: none; }
+#ds-ledger .lg-end { justify-content: flex-end; }
+#ds-ledger .lg-errors { max-height: 180px; overflow: auto; color: var(--red); font-size: 14px; }
+#ds-ledger button:disabled { opacity: .5; cursor: not-allowed; }
+#ds-ledger .lg-suggest { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  #ds-ledger .lg-period label, #ds-ledger .lg-period input { flex: 1; white-space: nowrap; }
+  #ds-ledger .lg-period label { flex-basis: 100%; }
+  #ds-ledger .lg-strip { gap: 6px; }
+  #ds-ledger .lg-strip button { font-size: 14px; padding: 4px; }
+  #ds-ledger .lg-count { margin-left: 0; }
+}
